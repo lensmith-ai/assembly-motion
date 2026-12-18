@@ -1,0 +1,252 @@
+{
+  "tool": "assembly-motion/render-layers.mjs",
+  "version": 1,
+  "source": {
+    "svg": "sample.svg",
+    "svgSha256": "3357dc080e68477551602b33a109ea2351a47c3e02ce70d841bc642b4f25dec5",
+    "partAttr": "data-part"
+  },
+  "settings": {
+    "height": 130,
+    "scale": 3,
+    "quality": 1,
+    "pad": 2
+  },
+  "frame": {
+    "width": 83,
+    "height": 130,
+    "scale": 3,
+    "viewBox": [
+      -144.404,
+      -392.7,
+      328.808,
+      515
+    ]
+  },
+  "order": [
+    "bench",
+    "ring",
+    "frame",
+    "layer-back",
+    "layer-mid",
+    "layer-front",
+    "arm",
+    "lid"
+  ],
+  "frameParts": [
+    "bench",
+    "lid"
+  ],
+  "choreography": {
+    "bench": {
+      "at": 0,
+      "from": 8
+    },
+    "lid": {
+      "at": 0,
+      "from": 13.6,
+      "kind": "lift",
+      "open": 0.75
+    },
+    "frame": {
+      "at": 1,
+      "from": 10
+    },
+    "arm": {
+      "at": 1.25,
+      "from": 9
+    },
+    "layer-back": {
+      "at": 1.5,
+      "from": 8
+    },
+    "layer-mid": {
+      "at": 1.7,
+      "from": 9
+    },
+    "layer-front": {
+      "at": 1.9,
+      "from": 10
+    },
+    "ring": {
+      "at": 2.3,
+      "from": 9
+    }
+  },
+  "layers": [
+    {
+      "id": "bench",
+      "file": "bench.9bc3b205.webp",
+      "src": "layers-light/bench.9bc3b205.webp",
+      "sha256": "9bc3b205d92989205877034e2466fa9f9fb8c93eaf819113559c911476d97dd5",
+      "bytes": 31520,
+      "box": [
+        0,
+        21,
+        73,
+        109
+      ],
+      "px": [
+        219,
+        327
+      ],
+      "seat": [
+        43.9,
+        58.2
+      ]
+    },
+    {
+      "id": "ring",
+      "file": "ring.c4a5d50f.webp",
+      "src": "layers-light/ring.c4a5d50f.webp",
+      "sha256": "c4a5d50fc01bb16d4a80647c084085c8cd5de6cc4689f1a136386a1921610b16",
+      "bytes": 5080,
+      "box": [
+        25,
+        90,
+        22,
+        12
+      ],
+      "px": [
+        66,
+        36
+      ],
+      "seat": [
+        43.3,
+        73.8
+      ]
+    },
+    {
+      "id": "frame",
+      "file": "frame.b0d1874b.webp",
+      "src": "layers-light/frame.b0d1874b.webp",
+      "sha256": "b0d1874b2fb0e2b35634bb4c3f4222fd2c8ebebc995ff8ea4a73e88a1ffea701",
+      "bytes": 22092,
+      "box": [
+        5,
+        28,
+        63,
+        85
+      ],
+      "px": [
+        189,
+        255
+      ],
+      "seat": [
+        42.1,
+        32.8
+      ]
+    },
+    {
+      "id": "layer-back",
+      "file": "layer-back.ca10477b.webp",
+      "src": "layers-light/layer-back.ca10477b.webp",
+      "sha256": "ca10477bcad8c8a81a42eaaa9dfd656ba21e40545dab916bef4c7ba45b0c7794",
+      "bytes": 9478,
+      "box": [
+        9,
+        73,
+        55,
+        28
+      ],
+      "px": [
+        165,
+        84
+      ],
+      "seat": [
+        38.2,
+        69.9
+      ]
+    },
+    {
+      "id": "layer-mid",
+      "file": "layer-mid.78019b12.webp",
+      "src": "layers-light/layer-mid.78019b12.webp",
+      "sha256": "78019b120c281dc993c530e497b679ec642e6c24023d623a2be939e061fd7825",
+      "bytes": 10154,
+      "box": [
+        9,
+        62,
+        55,
+        31
+      ],
+      "px": [
+        165,
+        93
+      ],
+      "seat": [
+        38.2,
+        61.5
+      ]
+    },
+    {
+      "id": "layer-front",
+      "file": "layer-front.3705c0f6.webp",
+      "src": "layers-light/layer-front.3705c0f6.webp",
+      "sha256": "3705c0f6ac44ae7ff306de98e64de89858b7c7de263e375609f9bdfb728ffd22",
+      "bytes": 10118,
+      "box": [
+        9,
+        51,
+        55,
+        31
+      ],
+      "px": [
+        165,
+        93
+      ],
+      "seat": [
+        38.2,
+        53.1
+      ]
+    },
+    {
+      "id": "arm",
+      "file": "arm.5e62977b.webp",
+      "src": "layers-light/arm.5e62977b.webp",
+      "sha256": "5e62977b671a0c665ac24cc838fe89514761d3c0e36a88f9a24df84c20165667",
+      "bytes": 23874,
+      "box": [
+        26,
+        33,
+        57,
+        71
+      ],
+      "px": [
+        171,
+        213
+      ],
+      "seat": [
+        43.9,
+        39.3
+      ]
+    },
+    {
+      "id": "lid",
+      "file": "lid.d8193d22.webp",
+      "src": "layers-light/lid.d8193d22.webp",
+      "sha256": "d8193d229d2dcce5a9593a693791cb7ba14233c972f768af9cf15442af103f54",
+      "bytes": 18814,
+      "box": [
+        1,
+        0,
+        70,
+        39
+      ],
+      "px": [
+        210,
+        117
+      ],
+      "seat": [
+        43.5,
+        14.8
+      ]
+    }
+  ],
+  "totalBytes": 131130,
+  "stackCheck": {
+    "pixels": 97110,
+    "over8": 0,
+    "max": 3
+  }
+}

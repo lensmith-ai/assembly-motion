@@ -1,0 +1,26 @@
+{
+  "name": "assembly-motion",
+  "version": "0.1.0",
+  "description": "Cut an SVG drawing into transparent layer images and play its assembly on a web page.",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lensmith-ai/assembly-motion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lensmith-ai/assembly-motion/issues"
+  },
+  "author": "Arya Murthi",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node scripts/check-manifest.mjs example/sample/layers/manifest.json && node scripts/check-manifest.mjs example/sample/layers-light/manifest.json",
+    "smoke": "node scripts/smoke-player.mjs --url http://127.0.0.1:8000/example/sample/demo.html --out out/smoke",
+    "test": "node --test tests/check-manifest.test.mjs tests/render-layers.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

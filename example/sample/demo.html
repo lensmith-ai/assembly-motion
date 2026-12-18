@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assembly motion demo</title>
+    <link rel="stylesheet" href="../../player/assembly-player.css" />
+    <style>
+      :root {
+        --paper: #f6f4ed;
+        --ink: #14336a;
+        --soft: #4f6690;
+      }
+      body {
+        margin: 0;
+        padding: 24px 16px 60vh;
+        background: #f4f1e8;
+        color: var(--ink);
+        font: 15px/1.45 Georgia, 'Times New Roman', serif;
+      }
+      .card {
+        max-width: 360px;
+        margin: 0 auto;
+        padding: 16px;
+        border: 1px solid rgb(31 78 156 / 0.3);
+        border-radius: 14px;
+        background: #f4f1e8;
+      }
+      .card p {
+        margin: 4px 0 0;
+        color: var(--soft);
+      }
+      /* the band: a sheet of grid paper, dark for the default (dark) layers; the machine is centred in it */
+      .band {
+        --band-paper: #0b0e13;
+        --band-grid: rgb(255 255 255 / 0.05);
+        margin: 12px 0 4px;
+        height: 168px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--band-paper);
+        background-image:
+          linear-gradient(to right, var(--band-grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--band-grid) 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-position: center;
+        box-shadow: inset 0 0 0 1px rgb(31 78 156 / 0.14);
+      }
+      .band .am-machine {
+        --am-ring: rgb(255 255 255 / 0.7);
+        --am-ring-size: 14px;
+      }
+      /* ?layers=layers-light/ plays the light set on a light band */
+      .band[data-theme='light'] {
+        --band-paper: #f0e1cb;
+        --band-grid: rgb(21 24 29 / 0.07);
+      }
+      .band[data-theme='light'] .am-machine {
+        --am-ring: rgb(21 24 29 / 0.55);
+      }
+      button {
+        margin-top: 10px;
+        font: inherit;
+        color: var(--ink);
+        background: none;
+        border: 1px solid rgb(31 78 156 / 0.4);
+        border-radius: 8px;
+        padding: 4px 12px;
+      }
+      .note {
+        max-width: 360px;
+        margin: 16px auto 0;
+        color: var(--soft);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <strong>Assembly motion</strong>
+      <p>The base lands, then each part drops onto its seat, passes it by a pixel, latches back, and a ring flashes where it seated.</p>
+      <div class="band" id="band" data-testid="band"></div>
+      <button type="button" id="replay">Replay</button>
+    </div>
+    <p class="note" id="note">Serve this folder over http from the top folder of the repository (for example <code>python3 -m http.server</code> there) and open <code>example/sample/demo.html</code>: the page reads <code>layers/manifest.json</code> and the player from <code>../../player/</code>. The page does not work when opened as a file, because the browser will not fetch the manifest from <code>file://</code>. <code>?layers=</code> takes only a folder name under this page, such as <code>layers-light/</code>; anything with a scheme, a leading slash or <code>..</code> is refused.</p>
+    <script src="../../player/assembly-player.js"></script>
+    <script>
+      // ?layers=<folder>/ plays another manifest, e.g. ?layers=layers-light/ for the light set.
+      // Only a plain folder name under this page is accepted: no scheme, no leading slash, no "..".
+      const asked = new URLSearchParams(location.search).get('layers') || 'layers/';
+      const note = document.getElementById('note');
+      if (!/^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)*\/?$/.test(asked)) {
+        note.textContent = 'Refused: ?layers= must be a folder name under this page, such as layers-light/.';
+      } else {
+        const dir = asked.endsWith('/') ? asked : `${asked}/`;
+        if (/light/.test(dir)) document.getElementById('band').dataset.theme = 'light';
+        fetch(`${dir}manifest.json`)
+          .then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          })
+          .then((manifest) => {
+            const a = AssemblyMotion.mount(document.getElementById('band'), manifest, { base: dir });
+            document.getElementById('replay').addEventListener('click', () => a.play());
+            note.textContent = `${manifest.layers.length} layers, ${manifest.totalBytes} B, about ${a.duration} s.`;
+          })
+          .catch(() => {
+            note.textContent = `Could not load ${dir}manifest.json. Serve the repository over http and open this page from there.`;
+          });
+      }
+    </script>
+  </body>
+</html>

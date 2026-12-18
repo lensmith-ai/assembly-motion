@@ -1,0 +1,88 @@
+{
+  "svg": "sample.svg",
+  "out": "layers-light",
+  "partAttr": "data-part",
+  "parts": [
+    "bench",
+    "ring",
+    "frame",
+    "layer-back",
+    "layer-mid",
+    "layer-front",
+    "arm",
+    "lid"
+  ],
+  "height": 130,
+  "scale": 3,
+  "quality": 1,
+  "pad": 2,
+  "paper": "#f0e1cb",
+  "srcPrefix": "layers-light/",
+  "frameParts": [
+    "bench",
+    "lid"
+  ],
+  "seats": {
+    "frame": [
+      -6.1,
+      -223.8
+    ],
+    "layer-back": [
+      -18.8,
+      -32.6
+    ],
+    "layer-mid": [
+      -18.8,
+      -75.9
+    ],
+    "layer-front": [
+      -18.8,
+      -119.2
+    ],
+    "arm": [
+      0,
+      -190.5
+    ],
+    "ring": [
+      -1.9,
+      -12.4
+    ]
+  },
+  "choreography": {
+    "bench": {
+      "at": 0,
+      "from": 8
+    },
+    "lid": {
+      "at": 0,
+      "from": 13.6,
+      "kind": "lift",
+      "open": 0.75
+    },
+    "frame": {
+      "at": 1,
+      "from": 10
+    },
+    "arm": {
+      "at": 1.25,
+      "from": 9
+    },
+    "layer-back": {
+      "at": 1.5,
+      "from": 8
+    },
+    "layer-mid": {
+      "at": 1.7,
+      "from": 9
+    },
+    "layer-front": {
+      "at": 1.9,
+      "from": 10
+    },
+    "ring": {
+      "at": 2.3,
+      "from": 9
+    }
+  },
+  "extraCss": "svg.iso.iso{--anatomy-page:#f0e1cb;--anatomy-card:#f9f0e2;--anatomy-text:#454c59;--anatomy-strong:#15181d;--anatomy-muted:#5a6170;--anatomy-paper:#e4d9c8;--anatomy-face:#f6efe4;--anatomy-top:#fffdf9;--anatomy-shade-0:#c5b6a0;--anatomy-shade-1:#d6c9b5;--anatomy-shade-2:#e4d9c8;--anatomy-shade-3:#f1e9dc;--anatomy-lit-top:#ffb020;--anatomy-lit-shade:#d98a0c;--anatomy-hi:#15181d;--anatomy-mid:#4f4a43;--anatomy-lo:#7d7566;--anatomy-faint:#a89d8b;--anatomy-lit:#b56a00;--anatomy-halo:#8a8a80;--anatomy-halo-opacity:.30;--anatomy-dot:#15181d;--anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;--am-paper:#ffffff;--am-paper-edge:#b9ad99;--am-ink:#15181d;--am-cut:#6f6757;--am-plate:#fbf6ec;--am-glass:#b4bfc6;--am-glint:#ffffff;--am-amber:#fff0c8;--am-wall-a:#cbbca4;--am-wall-b:#b9a98f}"
+}

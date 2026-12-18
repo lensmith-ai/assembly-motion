@@ -1,0 +1,87 @@
+{
+  "svg": "sample.svg",
+  "out": "layers",
+  "partAttr": "data-part",
+  "parts": [
+    "bench",
+    "ring",
+    "frame",
+    "layer-back",
+    "layer-mid",
+    "layer-front",
+    "arm",
+    "lid"
+  ],
+  "height": 130,
+  "scale": 3,
+  "quality": 1,
+  "pad": 2,
+  "paper": "#0b0e13",
+  "srcPrefix": "layers/",
+  "frameParts": [
+    "bench",
+    "lid"
+  ],
+  "seats": {
+    "frame": [
+      -6.1,
+      -223.8
+    ],
+    "layer-back": [
+      -18.8,
+      -32.6
+    ],
+    "layer-mid": [
+      -18.8,
+      -75.9
+    ],
+    "layer-front": [
+      -18.8,
+      -119.2
+    ],
+    "arm": [
+      0,
+      -190.5
+    ],
+    "ring": [
+      -1.9,
+      -12.4
+    ]
+  },
+  "choreography": {
+    "bench": {
+      "at": 0,
+      "from": 8
+    },
+    "lid": {
+      "at": 0,
+      "from": 13.6,
+      "kind": "lift",
+      "open": 0.75
+    },
+    "frame": {
+      "at": 1,
+      "from": 10
+    },
+    "arm": {
+      "at": 1.25,
+      "from": 9
+    },
+    "layer-back": {
+      "at": 1.5,
+      "from": 8
+    },
+    "layer-mid": {
+      "at": 1.7,
+      "from": 9
+    },
+    "layer-front": {
+      "at": 1.9,
+      "from": 10
+    },
+    "ring": {
+      "at": 2.3,
+      "from": 9
+    }
+  }
+}
