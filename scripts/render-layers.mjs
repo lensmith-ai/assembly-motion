@@ -20,14 +20,16 @@
      --height <css px>       frame height, default 64              --scale <n>         default 3
      --quality <0-1>         default 1 (Chromium writes LOSSLESS WebP at 1)
      --pad <viewBox units>   default 6                            --src-prefix <url>  prefix for manifest src
-     --scratch <dir>         composite.png and per-layer pngs      --paper <css color> stack-check paper, default #ffffff
-     --max-over8 <n>         stack-check pixels allowed over 8 levels, default 0
+     --scratch <dir>         composite.png and per-layer pngs     --paper <css color> stack-check paper, default #ffffff
+                             (default: a new private temp folder, removed at the end)
+     --max-over8 <n>         stack-check pixels allowed over 8 levels, a whole number, default 0
+     --keep-scratch          keep the default scratch folder (it is private, and removed at the end otherwise)
      --emit-ts <file>        also write a TypeScript module (the manifest as a typed constant)
      --ts-name <NAME>        names in that module: NAME_FRAME, NAME_LAYERS, type <Name>Layer (default LAYER)
    Playwright: set PLAYWRIGHT_MODULES (or NODE_PATH) to a node_modules folder holding playwright or
    @playwright/test with its Chromium installed. No other dependency (no sharp, cwebp or PIL). */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -67,14 +69,19 @@ const QUALITY = Number(arg('quality') ?? cfg.quality ?? 1);
 const PAD = Number(arg('pad') ?? cfg.pad ?? 6);
 const SRC_PREFIX = arg('src-prefix') ?? cfg.srcPrefix ?? '';
 const PAPER = arg('paper') ?? cfg.paper ?? '#ffffff';
-const MAX_OVER8 = Number(arg('max-over8') ?? cfg.maxOver8 ?? 0);
+const MAX_OVER8_RAW = arg('max-over8') ?? cfg.maxOver8 ?? 0;
 const EXTRA_CSS = cfg.extraCss ?? '';
 const SEATS = cfg.seats ?? {}; // { id: [x, y] } in the drawing's viewBox units; default: the group's box centre
-const SCRATCH = arg('scratch') ? resolve(arg('scratch')) : fromCfg(cfg.scratch) ?? join(tmpdir(), 'assembly-motion-render');
+const GIVEN_SCRATCH = arg('scratch') ? resolve(arg('scratch')) : fromCfg(cfg.scratch);
+const KEEP_SCRATCH = process.argv.includes('--keep-scratch') || cfg.keepScratch === true;
 const EMIT_TS = arg('emit-ts') ? resolve(arg('emit-ts')) : fromCfg(cfg.emitTs);
 const TS_NAME = arg('ts-name') ?? cfg.tsName ?? 'LAYER';
 if (!Number.isInteger(HEIGHT) || HEIGHT <= 0) die('--height must be a whole number of CSS px');
 if (!Number.isInteger(SCALE) || SCALE <= 0) die('--scale must be a whole number');
+// a limit is a whole number of pixels, 0 or more: a number in the config, or digits only in a flag
+if (!(typeof MAX_OVER8_RAW === 'number' ? Number.isSafeInteger(MAX_OVER8_RAW) && MAX_OVER8_RAW >= 0 : typeof MAX_OVER8_RAW === 'string' && /^[0-9]{1,15}$/.test(MAX_OVER8_RAW)))
+  die(`--max-over8 (or "maxOver8") must be a whole number, 0 or more; got ${JSON.stringify(MAX_OVER8_RAW)}`);
+const MAX_OVER8 = Number(MAX_OVER8_RAW);
 if (!existsSync(SVG)) die(`no such svg: ${SVG}`);
 
 /* ---------- names that reach a file name or the generated TypeScript are checked before anything is written.
@@ -197,7 +204,19 @@ console.log(`frame ${frame.width}x${frame.height} CSS px @${SCALE}x, viewBox ${f
 
 const root = page.locator('[data-am-root]');
 mkdirSync(OUT, { recursive: true });
-mkdirSync(SCRATCH, { recursive: true });
+/* Without a scratch folder of your own, each run makes a fresh private one (mode 0700, random name) and removes it
+   at the end, unless --keep-scratch is given or the stack check fails (then it stays so you can look). A folder you
+   name is used as it is and never removed. */
+let SCRATCH = GIVEN_SCRATCH;
+let keepForInspection = false;
+if (SCRATCH) mkdirSync(SCRATCH, { recursive: true });
+else {
+  SCRATCH = mkdtempSync(join(tmpdir(), 'assembly-motion-'));
+  console.log(`scratch folder ${SCRATCH}${KEEP_SCRATCH ? ' (kept)' : ' (removed at the end)'}`);
+  process.on('exit', () => {
+    if (!KEEP_SCRATCH && !keepForInspection) rmSync(SCRATCH, { recursive: true, force: true });
+  });
+}
 // remove only this tool's earlier files for these parts: <part>.<8 hex>.webp
 const mine = new RegExp(`^(${order.map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\.[0-9a-f]{8}\\.webp$`);
 for (const f of readdirSync(OUT)) if (mine.test(f)) rmSync(join(OUT, f));
@@ -356,6 +375,7 @@ ${layers.map((l) => `  {\n    id: '${l.id}',\n    src: '${l.src}',\n    box: [${
   console.log(`wrote ${EMIT_TS}`);
 }
 if (stack.over8 > MAX_OVER8) {
+  keepForInspection = true;
   console.error(`render-layers: FAIL stack check (${stack.over8} > ${MAX_OVER8} pixels over 8 levels); see ${SCRATCH}`);
   process.exit(1);
 }

@@ -8,11 +8,11 @@ Watch it move: [docs/clip.mp4](docs/clip.mp4) (8 seconds, no sound).
 
 The base lands. Each part then travels to its seat, passes it by one pixel, latches back, and a thin ring flashes where it seated. A part can lift open instead, as the lid of the sample does. It plays once when the picture comes into view, then rests as the finished drawing. With reduced motion, only the finished drawing shows.
 
-Use it for a drawing made of parts (a machine, a building, a diagram) that is too heavy to animate directly on a phone. The page only slides and fades small images, so the drawing is never repainted while it moves. Do not use it for a drawing that must stay live (labels that change, colours that follow data).
+Use it for a drawing made of parts (a machine, a building, a diagram) that is too heavy to animate directly on a phone. The page only slides and fades small images, and the smoke check confirms that only `transform` and `opacity` animate, so the browser should have little to repaint while it moves. That is measured in Chromium only; it is not a promise for every browser or device. Do not use it for a drawing that must stay live (labels that change, colours that follow data).
 
 ## Install
 
-You need Node.js (written for 18 or newer, tested on 22) and Git. Playwright with its Chromium browser is needed to render layers and to run the smoke check (`npm run smoke`); the player and the manifest checker need nothing installed.
+You need Node.js (written for 18 or newer, tested on 22) and Git. To view the demo page you also need Python 3, which serves it (any other static web server works too). Playwright with its Chromium browser is needed to render layers and to run the smoke check (`npm run smoke`); the player and the manifest checker need nothing installed.
 
 ```sh
 git clone https://github.com/lensmith-ai/assembly-motion.git
@@ -57,7 +57,7 @@ npm run check
 npm test
 ```
 
-`npm run check` checks the two sample manifests. `npm test` runs the manifest checker on the sample and on damaged copies (it expects a pass, then clean FAIL lines and no stack trace), and checks that the renderer refuses a part id, `--ts-name` or `--src-prefix` that could write outside its folders or break the generated files. The two renderer tests that open a browser are skipped, with a stated reason, when Playwright is not installed.
+`npm run check` checks the two sample manifests. `npm test` runs the manifest checker on the sample and on damaged copies (it expects a pass, then clean FAIL lines and no stack trace), and checks that the renderer refuses a part id, `--ts-name` or `--src-prefix` that could write outside its folders or break the generated files, and a `maxOver8` that is not a whole number. Eight renderer tests open a browser; they are skipped, with a stated reason, when Playwright is not installed.
 
 ## The few concepts
 
@@ -107,8 +107,9 @@ Config keys, as the renderer reads them. A command-line flag overrides the key o
 | `pad` | `--pad` | Space around the parts, in the drawing's viewBox units. | 6 |
 | `srcPrefix` | `--src-prefix` | Text put before each file name in the manifest's `src`. | empty |
 | `paper` | `--paper` | Colour the stack check draws on. | `#ffffff` |
-| `maxOver8` | `--max-over8` | Pixels the stack check may find more than 8 levels off. | 0 |
-| `scratch` | `--scratch` | Folder for `composite.png` and one PNG per part. | `assembly-motion-render` in the system temp folder |
+| `maxOver8` | `--max-over8` | Pixels the stack check may find more than 8 levels off: a whole number, 0 or more. Anything else is refused before the browser opens. | 0 |
+| `scratch` | `--scratch` | Folder for `composite.png` and one PNG per part. A folder you name is used as it is and is never removed. | a new private folder (mode 0700) in the system temp folder, removed at the end |
+| `keepScratch` | `--keep-scratch` | Keep the default scratch folder instead of removing it. The run prints its path. It also stays if the stack check fails. | off |
 | `seats` | none | Where each part's ring flashes: `{ "id": [x, y] }` in the drawing's viewBox units. | the centre of the part's box |
 | `frameParts` | none | Ids of parts that land as the base or lift open, with no ring. Copied into the manifest. | none |
 | `choreography` | none | Per part `{ "at": seconds, "from": px }`; a lid that lifts is `{ "at", "from", "kind": "lift", "open": seconds }`. Copied into the manifest. | the player's own plan |
@@ -128,7 +129,8 @@ How the player behaves:
 
 - The file names carry a hash of their bytes, and the bytes depend on the Chromium build. A different Playwright version may write different file names for the same picture. The stack check is what must pass, not the names.
 - Lossy WebP blurs thin ink. The sample uses quality 1, which Chromium writes as lossless.
-- `render-layers.mjs` puts your SVG into a browser page, so render only drawings you trust.
+- `render-layers.mjs` puts your SVG, stylesheets and config into a browser page and reads the paths they name, so use only drawings, stylesheets and configs you trust. Run the smoke check only on pages you trust, too.
+- The scratch PNGs are the unpublished layers of your drawing. The default folder is private to you and is removed after each run. A scratch folder you name keeps them until you delete it, so pick one only you can read.
 - A part with no move sits still while the rest assemble. The manifest check fails it.
 - The player is decorative by default (hidden from screen readers). Pass a `label` option if the picture carries meaning.
 
