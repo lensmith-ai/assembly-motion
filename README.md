@@ -2,21 +2,36 @@
 
 Assembly Motion cuts an SVG drawing into one transparent image per part, and a small player makes those parts drop into place on a web page.
 
-![The sample drawing, assembled](docs/poster.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/poster.png">
+  <img src="docs/clip.gif" width="400" alt="A line drawing of a small press assembles itself: the base lands, the frame and three plates drop into place, and an amber ring flashes where a part seats.">
+</picture>
 
-Watch it move: [docs/clip.mp4](docs/clip.mp4) (8 seconds, no sound).
+The same clip as video: [docs/clip.mp4](docs/clip.mp4) (8 seconds, no sound). The still: [docs/poster.png](docs/poster.png).
 
 The base lands. Each part then travels to its seat, passes it by one pixel, latches back, and a thin ring flashes where it seated. A part can lift open instead, as the lid of the sample does. It plays once when the picture comes into view, then rests as the finished drawing. With reduced motion, only the finished drawing shows.
 
 Use it for a drawing made of parts (a machine, a building, a diagram) that is too heavy to animate directly on a phone. The page only slides and fades small images, and the smoke check confirms that only `transform` and `opacity` animate, so the browser should have little to repaint while it moves. That is measured in Chromium only; it is not a promise for every browser or device. Do not use it for a drawing that must stay live (labels that change, colours that follow data).
 
-## Install
+## See it first
 
-You need Node.js (written for 18 or newer, tested on 22) and Git. To view the demo page you also need Python 3, which serves it (any other static web server works too). Playwright with its Chromium browser is needed to render layers and to run the smoke check (`npm run smoke`); the player and the manifest checker need nothing installed.
+You need Git, Python 3 and a web browser. Nothing is installed; the sample's layers are already in the repository.
 
 ```sh
 git clone https://github.com/lensmith-ai/assembly-motion.git
 cd assembly-motion
+python3 -m http.server 8000 --bind 127.0.0.1   # leave this running
+```
+
+Open <http://127.0.0.1:8000/example/sample/demo.html>.
+
+## Install
+
+To cut your own drawing you also need Node.js 18 or newer (the tests run on 18 and 22 in CI). Playwright with its Chromium browser is needed to render layers and to run the smoke check (`npm run smoke`); the player and the manifest checker need nothing installed.
+
+In the repository folder (both commands download from the internet):
+
+```sh
 npm install
 npx playwright install chromium
 ```
@@ -34,7 +49,7 @@ node scripts/check-manifest.mjs out/layers/manifest.json
 
 The renderer prints one line per part and a stack check line. The stack check draws the layers at their boxes and compares them with a one-pass render of the whole drawing; the line must read `0 of ... pixels over 8 levels`. The manifest check must end with `check-manifest: PASS`. The manifest check reads files and hashes only: it does not look at pixels or at a browser.
 
-To see the sample move, serve the repository folder and open the demo page. Start the server in one terminal and leave it running:
+To see the sample move, serve the repository folder and open the demo page, as in See it first. Start the server in one terminal and leave it running (skip this if it is already running):
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
