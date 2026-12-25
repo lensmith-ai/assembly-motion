@@ -11,10 +11,8 @@ GitHub's private vulnerability reporting: on
 [github.com/lensmith-ai/assembly-motion](https://github.com/lensmith-ai/assembly-motion), open the
 **Security** tab and choose **Report a vulnerability**. Only the people who maintain the repository can read the report.
 
-The button appears only when private vulnerability reporting is enabled in the repository's settings (Settings, then Code security, then Private vulnerability reporting). If the button is not there, it has not been switched on
-for the repository yet. Then open a public issue titled "Security contact request" that says only
-that you have a security report and asks for a private channel. Put no details of the problem in
-it.
+If the button is not there, open a public issue titled "Security contact request" that says only
+that you have a security report and asks for a private channel. Put no details of the problem in it.
 
 Please include:
 
