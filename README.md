@@ -155,7 +155,7 @@ Node 22.23.4 and Playwright 1.60.0 (Chromium) on Linux. The player is tested in 
 
 ## Maintenance, bugs and security
 
-One person maintains this on a best-effort basis. Report bugs and ask questions in [GitHub Issues](https://github.com/lensmith-ai/assembly-motion/issues). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+One person maintains this on a best-effort basis. Report bugs and ask questions in [GitHub Issues](https://github.com/lensmith-ai/assembly-motion/issues); to change something, see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Licence and credits
 
